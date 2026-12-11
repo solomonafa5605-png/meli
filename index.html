@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meli · NBA Board</title>
+<link rel="icon" href="character.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a16;--bg2:#0c1124;--card:#121831;--card2:#182042;--card3:#1f2850;--line:#252e58;--line2:#323d72;
+  --text:#f3f5ff;--soft:#c3c9ee;--muted:#8890b8;--green:#22c55e;--green2:#4ade80;--red:#f43f5e;--amber:#f59e0b;--yellow:#facc15;
+  --brand1:#3b4cf5;--brand2:#7c3aed;--glow:0 0 0 1px #ffffff0d,0 10px 30px -10px #000c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3b4cf533,transparent 60%),radial-gradient(900px 500px at -10% 10%,#7c3aed2e,transparent 60%),var(--bg);color:var(--text);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.hero{padding:22px 0 18px}
+.herorow{display:flex;align-items:center;gap:16px}
+.meli{width:64px;height:78px;flex:none;filter:drop-shadow(0 6px 14px #0009);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.greet{font-size:13px;color:var(--soft);font-weight:600;letter-spacing:.02em}
+.title{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:0;background:linear-gradient(90deg,#fff,#c7cdff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spacer{flex:1}
+.ctrl{display:flex;gap:8px;align-items:center}
+.select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238890b8' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:12px;padding:9px 32px 9px 12px;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;transition:transform .12s,filter .12s;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--brand1),var(--brand2));box-shadow:0 8px 24px -8px #5b4cf5}
+.btn:disabled{opacity:.6;cursor:wait}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-weight:800;color:var(--soft)}
+.speech{margin-top:16px;background:linear-gradient(135deg,#1a2150,#151b3a);border:1px solid var(--line2);border-radius:18px;padding:14px 16px;box-shadow:var(--glow)}
+.speech b{color:#fff}.speech .msg{color:var(--soft)}
+.prog{height:6px;border-radius:6px;background:var(--bg2);overflow:hidden;margin-top:9px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand1),var(--green));transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat .k{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font-size:22px;font-weight:900;margin-top:2px}
+.nav{position:sticky;top:0;z-index:20;background:#070a16d9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs{display:flex;gap:6px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+.tab{background:none;border:1px solid transparent;border-radius:999px;padding:8px 15px;color:var(--muted);font-weight:700;cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.tab:hover{color:#fff;background:var(--card)}
+.tab.on{color:#fff;background:linear-gradient(135deg,#3b4cf540,#7c3aed40);border-color:#6d6cf580}
+.tab .n{background:var(--card3);border-radius:999px;padding:0 7px;font-size:11.5px}
+.tab.on .n{background:#fff;color:#3b2bd6}
+section{padding:18px 0 40px}
+.lead{color:var(--muted);margin:0 0 14px;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--card),#10152c);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--glow);transition:border-color .15s,transform .15s}
+.card.hover:hover{border-color:var(--line2);transform:translateY(-2px)}
+.row{display:flex;align-items:center;gap:10px}
+.tlogo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.02em;color:#fff;flex:none;box-shadow:inset 0 -3px 0 #0003,0 4px 10px -4px #000}
+.tlogo.sm{width:30px;height:30px;border-radius:9px;font-size:10px}
+.name{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:12.5px}
+.vs{font-size:11px;color:var(--muted);font-weight:800;padding:0 4px}
+.score{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.score .side{display:flex;align-items:center;gap:10px}.score .num{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.score .side.right{flex-direction:row-reverse;text-align:right}
+.score .win{color:#fff}.score .lose{color:var(--muted)}
+.wbar{height:8px;border-radius:8px;background:var(--card3);overflow:hidden;display:flex;gap:2px}
+.wbar i{display:block;height:100%}
+.wlab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px;font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--soft)}
+.pill.g{background:#22c55e1f;border-color:#22c55e40;color:var(--green2)}
+.pill.b{background:#3b4cf526;border-color:#3b4cf555;color:#aab4ff}
+.pill.r{background:#f43f5e1f;border-color:#f43f5e40;color:#fb7185}
+.sub{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:14px 0 6px}
+.prop{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;cursor:pointer;transition:background .12s}
+.prop:hover{background:var(--card2)}
+.prop .who{flex:1;min-width:0}.prop .who div:first-child{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:33px;height:33px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800}
+.yes{font-size:12px;font-weight:800;color:#aab4ff;background:#3b4cf526;border-radius:8px;padding:3px 7px;white-space:nowrap}
+.prob{margin-left:auto;text-align:right}.prob .big{font-size:22px;font-weight:900;color:var(--green2)}.prob .meta{font-size:11.5px}
+.hr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.hr div{background:var(--bg2);border-radius:12px;padding:7px 8px}
+.hr .lab{font-size:11px;font-weight:800;color:var(--muted)}.hr .v{font-weight:900;font-size:15px}.hr .f{font-size:11px;color:var(--muted)}
+.chart{position:relative;height:140px;margin:14px 0 4px;display:flex;align-items:flex-end;gap:5px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.bar .seg:first-of-type{border-radius:6px 6px 0 0}.bar .seg{min-height:2px}
+.bar .val{text-align:center;font-size:11px;font-weight:800;margin-bottom:3px}
+.dash{position:absolute;left:-4px;right:-4px;border-top:2px dashed #ffffff70}
+.dash span{position:absolute;right:0;top:-18px;font-size:10.5px;font-weight:800;background:var(--card3);border-radius:6px;padding:0 5px}
+.xl{display:flex;gap:5px;font-size:10px;color:var(--muted);text-align:center;line-height:1.25}.xl div{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.dvp{display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:14px;padding:10px 12px;margin-top:12px}
+.dvp .rk{font-size:22px;font-weight:900;line-height:1}
+.slider{position:relative;height:6px;border-radius:6px;background:linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e)}
+.slider i{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--card)}
+.stepper{display:inline-flex;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:2px}
+.stepper button{width:28px;height:28px;border-radius:50%;border:0;background:var(--card3);color:#fff;font-weight:900;cursor:pointer;font-size:15px}
+.stepper button:hover{background:var(--brand1)}
+.stepper input{width:46px;text-align:center;background:none;border:0;color:#fff;font-weight:800;font-size:14px}
+.stepper span{padding-right:10px;font-weight:600;font-size:12.5px;color:var(--soft)}
+.src{font-size:11px;color:var(--muted)}
+.why{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.why li{background:var(--bg2);border-radius:10px;padding:7px 10px 7px 30px;position:relative;font-size:12.5px;color:var(--soft)}
+.why li:before{content:"⚔";position:absolute;left:10px;top:7px;font-size:11px;opacity:.8}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:200px;flex:1;max-width:300px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--soft)}
+.chipbtn.on{background:#fff;color:#1c1f45;border-color:#fff}
+.tbl{border:1px solid var(--line);border-radius:18px;overflow:auto;max-height:68vh;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--card2);color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:10px 12px;cursor:pointer;white-space:nowrap;z-index:1}
+th.on{color:#fff}
+td{padding:10px 12px;border-top:1px solid var(--line);white-space:nowrap}
+tbody tr[data-tk]{cursor:pointer}tbody tr:hover{background:var(--card2)}
+.mini{display:inline-block;width:46px;height:6px;border-radius:6px;background:var(--card3);vertical-align:middle;margin-left:6px;overflow:hidden}.mini i{display:block;height:100%}
+.g{color:var(--green2)}.r{color:#fb7185}
+.gameblock{margin-bottom:12px;padding:6px 16px}
+.gameblock summary{list-style:none}.gameblock summary::-webkit-details-marker{display:none}
+.gamehead{display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;font-weight:800}
+.gamehead:after{content:"▾";margin-left:auto;color:var(--muted)}details[open] .gamehead:after{content:"▴"}
+.empty{display:grid;place-items:center;text-align:center;padding:50px 20px;color:var(--muted);background:var(--card);border:1px dashed var(--line2);border-radius:20px}
+.empty img{width:90px;margin-bottom:10px}.empty h3{color:#fff;margin:4px 0}
+.skel{background:linear-gradient(90deg,var(--card) 0,var(--card2) 50%,var(--card) 100%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:20px;height:240px}
+@keyframes sh{to{background-position:-200% 0}}
+#modal{position:fixed;inset:0;background:#02040cd9;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal.on{display:flex}#modal .card{max-width:540px;width:100%;max-height:92vh;overflow:auto;position:relative;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+#modal .card>.row:first-of-type{padding-right:40px}
+.close{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:10px;border:0;background:var(--card3);cursor:pointer;font-size:15px;z-index:2}
+.gloss dt{font-weight:800;margin-top:10px}.gloss dd{margin:2px 0 0;color:var(--soft)}
+.foot{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
+.sec{background:#ffffff07;border:1px solid #ffffff10;border-radius:18px;padding:14px;margin-top:12px;animation:fade .25s ease-out both}
+.sec h4{margin:0 0 10px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tile{background:var(--card2);border-radius:14px;padding:10px 12px;box-shadow:inset 0 1px 0 #ffffff0a,0 6px 16px -12px #000}
+.tile .k{font-size:11px;color:var(--muted);font-weight:700}.tile .v{font-size:19px;font-weight:800;letter-spacing:-.02em}.tile .s{font-size:11px;color:var(--muted)}
+.why.risk li:before{content:"⚠";color:var(--amber)}
+.rank{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand1),var(--brand2));display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.card.hit{border-color:#22c55e66}.card.miss{border-color:#f43f5e55}
+.cmp{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:8px 14px;align-items:center;font-size:12.5px}
+.cmp .bars .wbar{height:7px}.cmp .bars .wbar+.wbar{margin-top:3px}
+.ins{margin:0;padding:0;list-style:none;display:grid;gap:8px}.ins li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--soft);font-size:13px}
+.qd>summary{cursor:pointer;font-weight:800;list-style:none}.qd>summary::-webkit-details-marker{display:none}
+@media (max-width:480px){.kv{grid-template-columns:repeat(2,1fr)}.cmp{grid-template-columns:1fr}#modal{padding:8px}}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.title{font-size:21px}.meli{width:48px;height:58px}.grid{grid-template-columns:1fr}.herorow{flex-wrap:wrap}.ctrl{width:100%}.ctrl .select{flex:1}.hr{gap:4px}.hr div{padding:6px 5px}}
+#run{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="herorow">
+      <img class="meli" src="character.svg" alt="Meli">
+      <div><div class="greet" id="greet">Hey!</div><h1 class="title">Meli's NBA Board</h1></div>
+      <div class="spacer"></div>
+      <div class="ctrl">
+        <select class="select" id="date" title="Pick a slate date"></select>
+        <button class="btn primary" id="run">⚡ Run today</button>
+        <button class="iconbtn" id="help" title="What do these numbers mean?">?</button>
+      </div>
+    </div>
+    <div class="speech"><div class="msg"><div id="msg">Loading the board…</div><div class="prog" id="prog" hidden><i id="progi"></i></div></div></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</div>
+<div class="nav"><div class="wrap"><div class="tabs" id="tabs"></div></div></div>
+<div class="wrap"><section id="view"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+<div class="foot">Read-only · Kalshi YES side only · fees counted · not financial advice</div></div>
+<div id="modal"><div class="card" id="mcard"></div></div>
+
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAT={PTS:'Points',REB:'Rebounds',AST:'Assists','3PM':'Threes',PRA:'Pts+Reb+Ast',DD:'Double-double'};
+const KIND={ML:'Moneyline',SPREAD:'Spread',TOTAL:'Total',TEAMTOTAL:'Team total'};
+const TEAM={ATL:'#E03A3E',BOS:'#007A33',BKN:'#3a3a3a',CHA:'#1D1160',CHI:'#CE1141',CLE:'#860038',DAL:'#00538C',DEN:'#0E2240',DET:'#C8102E',GSW:'#1D428A',HOU:'#CE1141',IND:'#002D62',LAC:'#1D428A',LAL:'#552583',MEM:'#5D76A9',MIA:'#98002E',MIL:'#00471B',MIN:'#236192',NOP:'#0C2340',NYK:'#F58426',OKC:'#007AC1',ORL:'#0077C0',PHI:'#006BB6',PHX:'#E56020',POR:'#E03A3E',SAC:'#5A2D81',SAS:'#8A8D8F',TOR:'#CE1141',UTA:'#3E2680',WAS:'#002B5C'};
+let B=null,H=null,T10=null,tab=localStorage.getItem('meli-tab')||'Slate',F={stat:'',game:'',q:'',sort:'p',dir:-1,minEdge:-1,lines:'challenge'};
+const pct=x=>Math.round(x*100)+'%', cents=x=>Math.round(x*100)+'¢', tm=iso=>new Date(iso).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const logo=(t,sm)=>`<div class="tlogo${sm?' sm':''}" style="background:linear-gradient(145deg,${TEAM[t]||'#3a4070'},#0007)">${esc(t)}</div>`;
+const color=p=>p>=.7?'#22c55e':p>=.55?'#84cc16':p>=.45?'#facc15':p>=.3?'#f59e0b':'#f43f5e';
+const ring=p=>`<div class="ring" style="background:conic-gradient(${color(p)} ${p*360}deg,var(--card3) 0)"><span>${pct(p)}</span></div>`;
+const hrc=(h,n)=>!n?'var(--muted)':h/n>=.6?'var(--green2)':h/n>=.4?'var(--yellow)':'#fb7185';
+const SIM_P=fetch('api/similar.json').then(r=>r.json()).catch(()=>[]);
+const api=async(p,o)=>{   // static site: the local server's endpoints, read from files
+  const u=new URL(p,location.href),q=u.searchParams,path=u.pathname.replace(/^.*\/api\//,'/api/');
+  const day=async()=>q.get('date')||(await api('/api/dates'))[0];let f;
+  if(path==='/api/dates')f='api/dates.json';else if(path==='/api/history')f='api/history.json';else if(path==='/api/insights')f='api/insights.json';
+  else if(path==='/api/status')f='api/status.json';else if(path==='/api/board')f='api/board/'+await day()+'.json';
+  else if(path==='/api/top10')f='api/top10/'+await day()+'.json';else if(path==='/api/quant')f='api/quant/'+await day()+'.json';
+  else if(path==='/api/similar'){const S=await SIM_P,st=q.get('stat'),lva=+q.get('lva'),pp=+q.get('p');
+    const rs=S.filter(r=>r[0]===st&&Math.abs(r[1]-lva)<=.05&&Math.abs(r[2]-pp)<=.08);if(!rs.length)return{n:0};
+    const h=rs.reduce((a,r)=>a+r[4],0);return{n:rs.length,hits:h,hit:h/rs.length,expected:rs.reduce((a,r)=>a+r[3],0)/rs.length,nights:new Set(rs.map(r=>r[5])).size}}
+  else return{error:'read-only site'};
+  const r=await fetch(f+'?v='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);return r.json()};
+const game=c=>B.games.find(g=>g.code===c)||{};
+const edgeTxt=e=>(e>0?'+':'')+Math.round(e*100)+'¢';
+
+function greet(){const h=new Date().getHours();$('#greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+' 👋'}
+async function load(date){
+  const dates=await api('/api/dates');
+  $('#date').innerHTML=dates.map(d=>`<option value="${d}">${new Date(d+'T12:00').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}</option>`).join('')||'<option>No boards yet</option>';
+  B=dates.length?await api('/api/board?date='+(date||dates[0])).catch(()=>null):null;
+  if(B&&(B.error||!B.markets)) B=null;   // 'no board yet' or a bad file: show the empty state, don't crash
+  if(B) $('#date').value=B.date;
+  render();
+}
+function speech(){
+  if(!B) return $('#msg').innerHTML="<b>Hey!</b> No board yet today. Check back after the morning run.";
+  const n=B.picks.length,g=B.games.length,fav=(B.slate||[]).slice().sort((a,b)=>b.win_p-a.win_p)[0];
+  $('#msg').innerHTML=`<b>Yo! ${g} game${g===1?'':'s'} on the board.</b> ${fav?`My strongest call is <b>${esc(fav.winner)}</b> at ${pct(fav.win_p)}. `:''}`+
+    (n?`I also found <b>${n} value pick${n>1?'s':''}</b> where Kalshi's price looks too low.`:`No bets beat Kalshi's prices after fees, so the <b>Slate</b> tab has my predictions.`)+
+    `<div class="meta" style="margin-top:6px">🔄 Updated ${new Date(B.generated_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · official injury report ${B.injury_time?'as of '+esc(B.injury_time):'not found yet'} · refreshes every 15 min</div>`;
+}
+function statsRow(){
+  const rec=H?H.results.filter(r=>r.result==='HIT'||r.result==='MISS'):[],hits=rec.filter(r=>r.result==='HIT').length;
+  const s=[['Games',B?B.games.length:'–'],['Markets priced',B?B.counts.markets.toLocaleString():'–'],['Value picks',B?B.picks.length:'–'],['Official record',T10?.summary?.official?.graded?`${T10.summary.official.wins}-${T10.summary.official.losses}`:'0-0']];
+  $('#stats').innerHTML=s.map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+}
+function render(){
+  speech(); statsRow(); localStorage.setItem('meli-tab',tab);
+  const T=[['Top 10','🏆',T10?.picks?.length||null],['Winners','✅',null],['Slate','🔮',B?.slate?.length],['Value Picks','💰',B?.picks?.length],['Props','🏀',null],['Game Lines','📈',null],['Record','📒',null]];
+  $('#tabs').innerHTML=T.map(([t,i,n])=>`<button class="tab ${t===tab?'on':''}" data-t="${t}">${i} ${t}${n!=null?` <span class="n">${n}</span>`:''}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  const v=$('#view');
+  if(tab==='Record') return record(v);
+  if(tab==='Winners') return winners(v);
+  if(tab==='Top 10') return top10(v);
+  if(!B) return v.innerHTML=empty('No board yet',"Click <b>Run today</b> (or click Meli on your desktop) and I'll grade last night, then build tonight's board.");
+  ({'Slate':slate,'Value Picks':value,'Props':props,'Game Lines':lines})[tab](v);
+}
+const empty=(h,t)=>`<div class="empty"><div><img src="character.svg" alt=""><h3>${h}</h3><div>${t}</div></div></div>`;
+
+function slate(v){
+  const S=B.slate||[];
+  if(!S.length) return v.innerHTML=empty('No games to call',"Nothing on the schedule that hasn't started yet.");
+  v.innerHTML=`<p class="lead">🔮 My prediction for how tonight goes: projected winner, score and challenge props: lines at or above each starter’s own average, near a coin flip. No gimmes; expect about half to hit. These are best guesses, not value bets. Tap any prop for the full breakdown.</p><div class="grid">${S.map(g=>{
+    const G=game(g.code),A=G.away,Hm=G.home,hp=G.proj.home_win,aw=g.winner===A;
+    return `<div class="card hover">
+      <div class="row"><span class="meta">🕖 ${tm(g.start)}</span><span class="spacer"></span>${G.b2b?.length?`<span class="pill r">B2B ${G.b2b.join(', ')}</span>`:''}</div>
+      <div class="score">
+        <div class="side">${logo(A)}<div><div class="num ${aw?'win':'lose'}">${Math.round(G.proj.away)}</div><div class="meta">${esc(G.away_name)}</div></div></div>
+        <div class="vs">@</div>
+        <div class="side right">${logo(Hm)}<div><div class="num ${aw?'lose':'win'}">${Math.round(G.proj.home)}</div><div class="meta">${esc(G.home_name)}</div></div></div>
+      </div>
+      <div class="wbar"><i style="width:${(1-hp)*100}%;background:${TEAM[A]||'#666'}"></i><i style="width:${hp*100}%;background:${TEAM[Hm]||'#999'}"></i></div>
+      <div class="wlab"><span>${A} ${pct(1-hp)}</span><span>${Hm} ${pct(hp)}</span></div>
+      <div class="pills"><span class="pill g" title="${g.win_source==='market'?'Win chance from Kalshi’s price, the most accurate winner forecast in testing':'Win chance from Meli’s simulation'}">🏆 ${esc(g.winner)} wins · ${pct(g.win_p)}${g.win_source==='market'?' (market)':''}</span><span class="pill">Total ~${g.total}</span><span class="pill b">Vegas ${esc(G.espn?.spread??'–')} / ${esc(G.espn?.total??'–')}</span></div>
+      ${outs(G)}
+      <div class="sub">Challenge props</div>
+      ${g.props.map(p=>`<div class="prop" data-tk="${p.ticker}">${ring(p.p)}<div class="who"><div>${esc(p.player)}</div><div class="meta">${p.line}+ ${STAT[p.stat]}${p.line_type==='challenge'?` · challenge line (avg ${p.avg})`:''}</div></div><span class="yes">YES ${cents(p.ask)}</span></div>`).join('')||'<div class="meta">No player props listed yet.</div>'}
+    </div>`}).join('')}</div>`;
+  bindOpen();
+}
+function outs(G){const o=Object.entries(G.out||{}).flatMap(([t,v])=>v.map(n=>`${n} (${t})`)),q=G.questionable||[];
+  return (o.length||q.length)?`<div class="meta" style="margin-top:8px">${o.length?`🩹 Out: ${esc(o.join(', '))}`:''}${o.length&&q.length?'<br>':''}${q.length?`❓ Questionable: ${esc(q.join(', '))}`:''}</div>`:''}
+
+const resPill=s=>s==='HIT'?'<span class="pill g">✓ HIT</span>':s==='MISS'?'<span class="pill r">✗ MISS</span>':(s==='VOID'||s==='PUSH')?`<span class="pill">${s}</span>`:'<span class="pill">⏳ Pending</span>';
+const kpi=(k,val,sub)=>`<div class="stat"><div class="k">${k}</div><div class="v">${val}</div><div class="meta">${sub}</div></div>`;
+const wl=r=>r&&r.graded?`${r.wins}-${r.losses}`:'0-0';
+const cmpRow=(label,hit,exp,n)=>`<div>${esc(label)} <span class="meta">n=${n}</span></div><div class="bars"><div class="wbar"><i style="width:${hit*100}%;background:var(--green)"></i></div><div class="wbar"><i style="width:${exp*100}%;background:#6d7cff"></i></div><div class="meta">${pct(hit)} hit · Kalshi priced ${pct(exp)}</div></div>`;
+
+function t10card(p){
+  const prop=p.cat==='prop',open=prop&&B&&B.markets.some(m=>m.ticker===p.ticker);
+  return `<div class="card hover ${p.status==='HIT'?'hit':p.status==='MISS'?'miss':''}" ${open?`data-tk="${p.ticker}" style="cursor:pointer"`:''}>
+    <div class="row"><div class="rank">#${p.rank}</div>${logo(p.team||'')}<div style="flex:1;min-width:0"><div class="name">${esc(prop?p.player:(p.player||p.team+' to win'))}</div>
+      <div class="meta">${prop?`${p.line}+ ${STAT[p.stat]||p.stat}${p.avg?` · his avg ${p.avg}`:''}`:'Moneyline'} · ${esc(p.game||'')}</div></div>${ring(p.confidence??0)}</div>
+    <div class="pills"><span class="pill">Kalshi ${p.market_mid==null?'–':pct(p.market_mid)}</span><span class="pill b">YES ${p.ask==null?'–':cents(p.ask)}</span>
+      <span class="pill ${p.edge>0?'g':''}">${p.edge==null?'–':edgeTxt(p.edge)} edge</span>${prop&&p.projection!=null?`<span class="pill">Proj ${p.projection}</span>`:''}${resPill(p.status)}</div>
+    ${p.final_value!=null?`<div class="meta">Final: <b style="color:#fff">${p.final_value}</b> ${esc(STAT[p.stat]||p.stat)}</div>`:''}
+    ${(p.why||[]).length?`<ul class="why">${p.why.slice(0,3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+    ${(p.risks||[]).length?`<ul class="why risk">${p.risks.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}</div>`}
+
+async function top10(v){
+  v.innerHTML='<div class="skel"></div>';
+  T10=await api('/api/top10'+(B?'?date='+B.date:'')).catch(()=>null); statsRow();
+  if(!T10||T10.error) return v.innerHTML=empty('Top 10 not available yet','Click <b>Run today</b> to build tonight’s board.');
+  const S=T10.summary,o=S.official,P=T10.picks;
+  const lock=T10.state==='official'?`🔒 <b>Locked</b> ${P[0]?.published_utc?'at '+tm(P[0].published_utc):''}. These ${P.length} picks count toward the official record and will never be edited, re-ranked or removed.`
+    :`👀 <b>Preview.</b> Today’s official list locks at the first refresh after 10:00 AM ET, once the morning injury reports are in. Until then it can still change, and nothing here counts yet.`;
+  const bd=(title,m)=>{const e=Object.entries(m||{});return e.length?`<div class="card"><div class="sub" style="margin-top:0">${title}</div><table><tbody>${e.slice(-8).reverse().map(([k,r])=>`<tr><td>${esc(k)}</td><td><b>${wl(r)}</b></td><td>${r.win_pct==null?'–':pct(r.win_pct)}</td><td class="meta">${r.pushes||r.voids?`${r.pushes} push · ${r.voids} void`:''}${r.unresolved?` ${r.unresolved} pending`:''}</td></tr>`).join('')}</tbody></table></div>`:''};
+  const bds=bd('By day',S.by_day)+bd('By week',S.by_week)+bd('By month',S.by_month)+bd('By category',S.by_category);
+  const hist=T10.history.filter(r=>r.date!==T10.date);
+  v.innerHTML=`<p class="lead">🏆 Meli’s 10 most confident <b>medium-challenge</b> picks of the day: challenge-line props priced 50–72% and moneylines priced 55–75%, ranked by confidence plus any edge over Kalshi. At most one pick per player and two per game, so they don’t all ride on one result. Fewer than 10 when fewer qualify. <b>Only these picks count toward Meli’s official record</b> (since ${esc(S.official_start)}).</p>
+    <div class="stats" style="margin-top:0">${kpi('Official record',wl(o),o.graded?o.graded+' graded':'starts with the first locked list')}${kpi('Win %',o.win_pct==null?'–':pct(o.win_pct),'graded picks only')}${kpi('Pushes / voids',`${o.pushes} / ${o.voids}`,'not in the win %')}${kpi('Pending',o.unresolved,'not graded yet')}</div>
+    <div class="speech" style="margin:14px 0">${lock}</div>
+    ${P.length?`<div class="grid">${P.map(t10card).join('')}</div>`:empty('Nothing qualified today','No pick met the confidence and challenge rules, so Meli makes fewer picks rather than force any.')}
+    <div class="sub">Official record breakdowns</div>${bds?`<div class="grid">${bds}</div>`:'<div class="meta">Breakdowns appear once the first official picks are graded.</div>'}
+    ${hist.length?`<div class="sub">Past official picks</div><div class="tbl"><table><thead><tr><th>Date</th><th>#</th><th>Pick</th><th>Line</th><th>Confidence</th><th>Kalshi</th><th>Final</th><th>Result</th></tr></thead><tbody>${hist.map(r=>`<tr><td>${r.date}</td><td>${r.rank}</td><td>${esc(r.player)}</td><td>${r.cat==='prop'?r.line+'+ '+esc(r.stat):'ML'}</td><td>${r.confidence==null?'–':pct(r.confidence)}</td><td>${r.market_mid==null?'–':pct(r.market_mid)}</td><td>${r.final_value??'–'}</td><td>${resPill(r.status)}</td></tr>`).join('')}</tbody></table></div>`:''}
+    <p class="meta" style="margin-top:14px">📗 Spreadsheet: <b>${esc(T10.workbook)}</b>, rebuilt after every run from the same records (tabs: Official Top 10, Moneyline Record, Player Prop Record, Daily Historical Records, Performance Dashboard).</p>`;
+  bindOpen();
+}
+
+let WF='HIT';
+function why2(x){
+  const out=[],prop=x.type!=='Winner';
+  if(prop&&x.final!=null) out.push(x.status==='HIT'?`Cleared the line by ${+(x.final-x.line).toFixed(1)} (needed ${x.line}, got ${x.final}).`:`Fell ${+(x.line-x.final).toFixed(1)} short (needed ${x.line}, got ${x.final}).`);
+  if(prop&&x.proj!=null&&x.final!=null) out.push(`Projection ${x.proj} vs actual ${x.final}: off by ${Math.abs(x.final-x.proj).toFixed(1)}.`);
+  if(prop&&x.avg) out.push(`Line was ${Math.round(100*x.line/x.avg)}% of his average (${x.avg}).`);
+  if(!prop&&x.score) out.push(`Final: ${x.score}.`);
+  if(x.mid!=null) out.push(x.edge>0?`Meli was ${Math.round((x.p-x.mid)*100)} points above Kalshi: a real mispricing call.`:`Kalshi already priced it at ${pct(x.mid)}, so this was a fair price, not a mispricing.`);
+  return out}
+async function winners(v){
+  v.innerHTML='<div class="skel"></div>';
+  const I=await api('/api/insights').catch(()=>null);
+  if(!I||!I.groups) return v.innerHTML=empty('No graded picks yet','Once a slate is graded, this page explains what worked and what didn’t.');
+  const A=I.groups[0]||{n:0,hits:0,hit:0,expected:0},pend=I.picks.filter(x=>x.status==='UNRESOLVED').length,J=I.projection;
+  const notes=I.groups.filter(g=>g.n>=8).map(g=>{const d=g.hit-g.expected;return `<li><b style="color:#fff">${esc(g.label)}:</b> hit ${pct(g.hit)} (${g.hits}/${g.n}) vs ${pct(g.expected)} Kalshi priced, ${Math.abs(d)<.05?'in line with the market':d>0?`${Math.round(d*100)} points better than priced`:`${Math.round(-d*100)} points worse than priced`}.${g.n<30?' Small sample: a pattern to watch, not proof.':''}</li>`}).join('');
+  const P1=I.phase1,sig=P1?P1.results.filter(r=>r.predictive):[];
+  const avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'–';
+  const list=I.picks.filter(x=>WF==='ALL'||x.status===WF);
+  v.innerHTML=`<p class="lead">✅ Every Slate call Meli made, graded against Kalshi’s settlement and the box score: what worked, why, and whether the market had it wrong. Only measured numbers, each with its sample size.</p>
+    <div class="stats" style="margin-top:0">${kpi('Slate calls',`${A.hits}-${A.n-A.hits}`,A.n?pct(A.hit)+' hit rate':'none graded')}${kpi('Kalshi priced',A.n?pct(A.expected):'–','average chance at the time')}${kpi('Projection error',J.mae??'–',J.n?`avg miss on ${J.n} props`:'no box scores yet')}${kpi('Pending',pend,'not graded yet')}</div>
+    <div class="sub">What the numbers say</div><ul class="ins">${notes||'<li>Not enough graded picks yet.</li>'}
+      <li><b style="color:#fff">Margins:</b> props that hit cleared the line by ${avg(J.hit_margin)} on average (${J.hit_margin.length}); misses fell short by ${avg(J.miss_margin.map(x=>-x))} (${J.miss_margin.length}).</li>
+      ${P1?`<li><b style="color:#fff">Season study</b> (${P1.rows.toLocaleString()} challenge props, ${P1.nights} nights): challenge props hit ${pct(P1.results[0].hit)} vs ${pct(P1.results[0].expected)} priced. No player or game trait reliably beat Kalshi’s price${sig.length?`; flagged for watching: ${sig.map(r=>`${esc(r.label)} (${r.vs_mkt>0?'+':''}${Math.round(r.vs_mkt*100)} pts, n=${r.n})`).join(', ')}`:''}. So similar past picks are shown as supporting evidence only and never override the price.</li>`:''}</ul>
+    <div class="sub">Hit rate vs what Kalshi priced <span class="meta" style="text-transform:none;letter-spacing:0">· green = actual, blue = priced</span></div>
+    <div class="card"><div class="cmp">${I.groups.map(g=>cmpRow(g.label,g.hit,g.expected,g.n)).join('')}</div></div>
+    <div class="sub">The picks</div><div class="chips" style="margin-bottom:12px">${[['HIT','✓ Wins'],['MISS','✗ Losses'],['UNRESOLVED','⏳ Pending'],['ALL','All']].map(([k,l])=>`<button class="chipbtn ${WF===k?'on':''}" data-wf="${k}">${l} (${k==='ALL'?I.picks.length:I.picks.filter(x=>x.status===k).length})</button>`).join('')}</div>
+    <div class="grid">${list.slice(0,60).map(x=>`<div class="card ${x.status==='HIT'?'hit':x.status==='MISS'?'miss':''}"><div class="row"><div style="flex:1;min-width:0"><div class="name">${esc(x.pick)}</div><div class="meta">${x.date} · ${esc(x.game)}</div></div>${resPill(x.status)}</div>
+      <div class="kv">${`<div class="tile"><div class="k">Meli</div><div class="v">${x.p==null?'–':pct(x.p)}</div></div><div class="tile"><div class="k">Kalshi</div><div class="v">${x.mid==null?'–':pct(x.mid)}</div></div><div class="tile"><div class="k">${x.type==='Winner'?'Paid':'Proj → actual'}</div><div class="v">${x.type==='Winner'?(x.ask==null?'–':cents(x.ask)):`${x.proj??'–'} → ${x.final??'–'}`}</div></div>`}</div>
+      <div class="sub">${x.status==='HIT'?'What made it work':x.status==='MISS'?'Why it missed':'So far'}</div><ul class="why">${why2(x).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+      ${x.why.length?`<details style="margin-top:8px"><summary class="meta" style="cursor:pointer">Why Meli liked it</summary><ul class="why">${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></details>`:''}</div>`).join('')||empty('Nothing here','No picks in this group yet.')}</div>
+    <details class="card qd" style="margin-top:18px"><summary>🎯 Winner model &amp; paper trading (moneyline quant) ▾</summary><div id="qv" style="margin-top:12px"></div></details>`;
+  v.querySelectorAll('[data-wf]').forEach(b=>b.onclick=()=>{WF=b.dataset.wf;winners(v)});
+  const d=v.querySelector('.qd');d.ontoggle=()=>{if(d.open&&!$('#qv').innerHTML)quantView($('#qv'))};
+}
+async function quantView(v){
+  v.innerHTML='<div class="skel"></div>';
+  const Q=await api('/api/quant'+(B?'?date='+B.date:'')).catch(()=>null);
+  if(!Q||Q.error) return v.innerHTML=empty('Winner model not run yet','Click <b>Run today</b>. The winner model updates with every 15-minute refresh.');
+  const f=x=>x==null?'–':pct(x), c=x=>x==null?'–':cents(x), bt=Q.backtest;
+  const bar=(lab,p,col)=>`<div style="margin:6px 0"><div class="meta" style="display:flex;justify-content:space-between"><span>${lab}</span><b style="color:#fff">${f(p)}</b></div><div class="wbar"><i style="width:${(p??0)*100}%;background:${col}"></i></div></div>`;
+  const games=Q.games.map(g=>`<div class="card">
+    <div class="row">${logo(g.away)}<div style="flex:1"><div class="name">${esc(g.away)} @ ${esc(g.home)}</div><div class="meta">${tm(g.tip_utc)} · ${g.minutes_to_tip} min to tip · fair model: ${esc(g.fair_model)}</div></div>${logo(g.home)}</div>
+    <div class="sub">${esc(g.home)} win probability</div>
+    ${bar('Independent NBA model',g.p_independent,'#7c3aed')}${bar('Kalshi market (mid, not executable)',g.p_market,'#3b4cf5')}${bar('Fair (market-anchored)',g.p_fair,'#22c55e')}
+    <div class="pills"><span class="pill">Model vs market gap ${g.confidence.model_vs_market==null?'–':Math.round(g.confidence.model_vs_market*100)+' pts'}</span>
+      <span class="pill ${g.injury.uncertain_players?'r':''}">Questionable key players: ${g.injury.uncertain_players}</span>
+      <span class="pill">Injury report ${g.injury.report_utc?tm(g.injury.report_utc):'none'}</span></div>
+    <div class="tbl" style="max-height:none;margin-top:8px"><table><thead><tr><th>Team</th><th>YES bid/ask</th><th>NO bid/ask</th><th>Depth</th><th>Net EV</th><th>Decision</th></tr></thead><tbody>
+    ${g.sides.map(s=>`<tr><td><b>${esc(s.team)}</b> <span class="meta">${f(s.p_fair)}</span></td><td>${c(s.yes_bid)} / ${c(s.yes_ask)}</td><td>${c(s.no_bid)} / ${c(s.no_ask)}</td><td>${Math.round(s.ask_depth||0)}</td>
+      <td class="${(s.net_ev_per_contract||0)>0?'g':'r'}">${s.net_ev_per_contract==null?'–':edgeTxt(s.net_ev_per_contract)}</td>
+      <td><span class="pill ${s.action==='PAPER BUY'?'g':s.action==='WATCH'?'b':''}">${esc(s.action)}${s.contracts?' ×'+s.contracts:''}</span><div class="meta" style="white-space:normal;max-width:220px">${esc(s.reason)}</div></td></tr>`).join('')}
+    </tbody></table></div></div>`).join('');
+  const paper=Q.paper.length?`<div class="tbl"><table><thead><tr><th>Time</th><th>Contract</th><th>Price</th><th>Qty</th><th>Fee</th><th>Status</th><th>P&L</th></tr></thead><tbody>${Q.paper.map(p=>`<tr><td>${esc(p.decision_utc)}</td><td>${esc(p.ticker)}</td><td>${c(p.price)}</td><td>${p.contracts}</td><td>$${(+p.fee).toFixed(2)}</td><td>${esc(p.status)}</td><td class="${(p.pnl||0)>=0?'g':'r'}">${p.pnl==null?'–':'$'+(+p.pnl).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="meta">No paper trades yet. The system only trades when the fair probability beats the executable ask by the minimum edge after fees.</div>';
+  const mods=bt?Object.entries(bt.models).sort((a,b)=>a[1].brier-b[1].brier).map(([k,m])=>`<tr><td><b>${esc(k)}</b></td><td>${m.coverage}</td><td>${(m.accuracy*100).toFixed(1)}%</td><td>${m.brier.toFixed(4)}</td><td>${m.logloss.toFixed(4)}</td><td>${m.ece.toFixed(3)}</td>
+     <td class="${m.brier_minus_market<0?'g':'r'}">${m.brier_minus_market==null?'–':(m.brier_minus_market>0?'+':'')+m.brier_minus_market.toFixed(4)+(m.brier_minus_market_ci95?` <span class="meta">[${m.brier_minus_market_ci95.map(x=>x.toFixed(4)).join(', ')}]</span>`:'')}</td><td>${m.holm_adjusted_p==null?'–':m.holm_adjusted_p.toFixed(2)}</td></tr>`).join(''):'';
+  const trades=bt?Object.entries(bt.trading).map(([k,t])=>`<tr><td><b>${esc(k)}</b></td><td>${t.trades}</td><td>${t.trades?(t.win_rate*100).toFixed(0)+'%':'–'}</td><td>${t.trades?'$'+t.net_pnl:'–'}</td><td class="${(t.roi_deployed||0)>0?'g':'r'}">${t.trades?(t.roi_deployed*100).toFixed(1)+'%':'–'}</td><td class="meta">${t.roi_ci95?t.roi_ci95.map(x=>x==null?'–':(x*100).toFixed(1)+'%').join(' to '):'–'}</td><td>${t.avg_clv==null?'–':edgeTxt(t.avg_clv)}</td></tr>`).join(''):'';
+  v.innerHTML=`<p class="lead">🎯 NBA <b>winner</b> contracts, priced three ways: what my NBA model thinks, what Kalshi's market implies, and the market-anchored <b>fair</b> probability I'd act on (picked by out-of-sample backtest: ${esc(Q.fair_reason)}). Prices are live order-book quotes; decisions are <b>paper trades only</b>.</p>
+    <div class="stats" style="margin-top:0"><div class="stat"><div class="k">Paper bankroll</div><div class="v">$${Q.bankroll}</div><div class="meta">start $${Q.risk.bankroll_start}</div></div>
+      <div class="stat"><div class="k">Sizing</div><div class="v">${Q.risk.kelly_fraction}× Kelly</div><div class="meta">max ${Q.risk.max_trade_pct*100}%/trade · ${Q.risk.max_daily_pct*100}%/day</div></div>
+      <div class="stat"><div class="k">Kill switch</div><div class="v ${Q.kill?'r':'g'}">${Q.kill?'ON':'off'}</div><div class="meta">${esc(Q.kill||'drawdown limit '+Q.risk.max_drawdown_pct*100+'%')}</div></div>
+      <div class="stat"><div class="k">Live orders</div><div class="v g">disabled</div><div class="meta">paper trading only</div></div></div>
+    <div class="grid" style="margin-top:14px">${games||empty('No upcoming games','Nothing left to price today.')}</div>
+    <div class="sub">Paper trades</div>${paper}
+    ${bt?`<div class="sub">Walk-forward backtest · ${bt.n_test} games · ${bt.months[0]} to ${bt.months[1]} · decision 60 min before tip</div>
+    <p class="lead">Brier and log loss: lower is better. "vs market" is the paired Brier difference with a 95% interval from resampling game days; negative = better than Kalshi. Holm p corrects for testing many models.</p>
+    <div class="tbl"><table><thead><tr><th>Model</th><th>Games</th><th>Accuracy</th><th>Brier</th><th>Log loss</th><th>ECE</th><th>vs market</th><th>Holm p</th></tr></thead><tbody>${mods}</tbody></table></div>
+    <div class="sub">Trading simulation (LIMITED: historical top-of-book only, fills at the ask assumed, no depth data exists for the past)</div>
+    <div class="tbl"><table><thead><tr><th>Strategy</th><th>Trades</th><th>Win rate</th><th>Net P&L (1 contract)</th><th>ROI on deployed</th><th>95% interval</th><th>Avg CLV</th></tr></thead><tbody>${trades}</tbody></table></div>`:''}
+    <div class="sub">Data freshness</div><div class="meta">${Q.freshness.map(x=>`${esc(x.source)}: ${x.last_success_utc?tm(x.last_success_utc):'never'}${x.last_error?' (last error: '+esc(x.last_error)+')':''}`).join(' · ')}</div>`;
+}
+function value(v){
+  if(!B.picks.length) return v.innerHTML=empty('No value bets tonight',`I priced <b>${B.counts.markets.toLocaleString()}</b> Kalshi markets and none beat the price after fees. Across this season's graded markets, buying YES at the ask lost money on average, so I only flag a bet when the numbers clearly say so.<br><br>Check the <b>🔮 Slate</b> tab for my predictions.`);
+  v.innerHTML=`<p class="lead">💰 Bets where my chance beats Kalshi's price by more than the fee. Small edges, one per player. Don't stack them.</p><div class="grid">${B.picks.map(o=>wrapCard(card(o))).join('')}</div>`;
+}
+
+function card(o){
+  const G=game(o.game);
+  if(o.cat==='game') return `<div class="row">${o.team?logo(o.team):logo('TOT')}<div><div class="name">${esc(o.desc)}</div><div class="meta">${esc(G.away)} @ ${esc(G.home)} · ${tm(G.start)} · ${KIND[o.kind]}${o.period!=='FG'?' · '+o.period:''}</div></div>
+    <div class="prob"><div class="big">${pct(o.p)}</div><div class="meta">Kalshi ${pct(o.mid)}</div></div></div>
+    <div class="pills"><span class="pill b">YES ${cents(o.ask)}</span><span class="pill ${o.edge>0?'g':''}">${edgeTxt(o.edge)} edge</span><span class="pill">Proj ${G.away} ${Math.round(G.proj?.away)} – ${G.home} ${Math.round(G.proj?.home)}</span></div>${why(o)}`;
+  const P=B.players[o.pkey]||{games:[]};
+  const L=LINE[o.ticker]??o.line, ed=o.stat!=='DD', est=ed?chanceAt(o,L):{p:o.p,mk:o,src:'kalshi'}, mk=est.mk;
+  const view={...o,line:L,hit:ed?hitsAt(o,P,L):o.hit};
+  const stepper=ed?`<span class="stepper" title="Change the line: everything below updates"><button onclick="bump('${o.ticker}',-1)" aria-label="Lower line">−</button><input id="ln_in" value="${L}" inputmode="numeric" onchange="setLine('${o.ticker}',this.value)" aria-label="Line"><button onclick="bump('${o.ticker}',1)" aria-label="Raise line">+</button><span>+ ${STAT[o.stat]}</span></span>`:`<span class="pill">${o.line}+ ${STAT[o.stat]}</span>`;
+  const lva=o.avg_floor?L/o.avg_floor:null, tile=(k,v,t)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${t?`<div class="s">${t}</div>`:''}</div>`, at=L===o.line;
+  return `<div class="row">${logo(o.team)}<div style="flex:1;min-width:0"><div class="name">${esc(o.player)} <span class="meta">${esc(o.pos)}</span></div><div class="meta">${esc(o.team)} ${o.team===G.home?'vs':'@'} ${esc(o.opp)} · ${tm(G.start)}${G.b2b?.includes(o.team)?' · 2nd night of a back-to-back':''}</div></div>
+    <div class="prob"><div class="big" style="color:${color(est.p)}">${pct(est.p)}</div><div class="meta">${mk?'Kalshi '+pct(mk.mid):'no Kalshi line'}</div></div></div>
+    <div class="sec"><h4>Prediction summary</h4><div class="row" style="flex-wrap:wrap;gap:8px">${stepper}${at?'':`<span class="pill" style="cursor:pointer" onclick="setLine('${o.ticker}',${o.line})">↺ reset to ${o.line}+</span>`}</div>
+      <div class="kv">${tile('Projection',o.proj,`~${Math.round(o.proj_min)} min`)}${tile('Line',L+'+',lva?`${Math.round(100*lva)}% of his avg`:'')}${tile('Confidence',pct(est.p),'Meli’s chance')}
+        ${tile('Model alone',mk?.p_model!=null?pct(mk.p_model):'–','simulation')}${tile('Kalshi implied',mk?pct(mk.mid):'–',mk?'YES '+cents(mk.ask):'no market here')}${tile('Edge',mk?`<span class="${mk.edge>0?'g':'r'}">${edgeTxt(mk.edge)}</span>`:'–','after the fee')}</div>
+      ${ed?`<div class="src" style="margin-top:8px">${est.src==='kalshi'?'Chance at a line Kalshi lists: Kalshi’s price blended with Meli’s model.':est.src==='anchored'?'No Kalshi market at this line: Meli’s simulated curve, shifted to match this player’s Kalshi ladder.':'No Kalshi ladder for this player: Meli’s simulation only (less accurate than the market).'}</div>`:''}</div>
+    <div class="sec"><h4>Statistical breakdown</h4><div class="meta">Averages: L5 ${o.avg?.L5??'–'} · L10 ${o.avg?.L10??'–'} · season ${o.avg?.SZN??'–'}</div>${hits(view)}${chart(view,P)}${dvp(view)}</div>
+    <div class="sec"><h4>Why Meli likes this pick</h4>${at?(why(o)||'<div class="meta">No notes for this line.</div>'):`<div class="meta">The reasons are written for the posted ${o.line}+ line. Reset to see them.</div>`}</div>
+    <div class="sec"><h4>Risk factors</h4>${!at?`<div class="meta">Risk flags are checked for the posted ${o.line}+ line.</div>`:(o.risks||[]).length?`<ul class="why risk">${o.risks.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'<div class="meta">No risk flags on this pick.</div>'}</div>
+    <div class="sec"><h4>Historical comparisons</h4><div id="simbox" class="meta" data-stat="${o.stat}" data-lva="${lva??''}" data-p="${est.p}">Loading similar past challenge picks…</div></div>`;
+}
+let LINE={};
+function bump(tk,d){const o=B.markets.find(m=>m.ticker===tk);setLine(tk,(LINE[tk]??o.line)+d)}
+function setLine(tk,v){const o=B.markets.find(m=>m.ticker===tk);const n=Math.max(1,Math.min(99,Math.round(+v)||o.line));LINE[tk]=n;
+  const sc=$('#mcard').scrollTop;show(card(o));$('#mcard').scrollTop=sc;const i=$('#ln_in');if(i&&document.activeElement!==i){}}
+const STATK={PTS:['pts'],REB:['reb'],AST:['ast'],'3PM':['fg3m'],PRA:['pts','reb','ast']};
+function hitsAt(o,P,L){const v=x=>STATK[o.stat].reduce((s,k)=>s+x[k],0),g=P.games,h=xs=>[xs.filter(x=>v(x)>=L).length,xs.length];
+  return {L5:h(g.slice(-5)),L10:h(g.slice(-10)),L15:h(g.slice(-15)),SZN:h(g),H2H:h(g.filter(x=>x.opp===o.opp))}}
+function chanceAt(o,L){
+  const lad=B.markets.filter(m=>m.cat==='prop'&&m.pkey===o.pkey&&m.stat===o.stat);
+  const mk=lad.find(m=>m.line===L);
+  if(mk) return {p:mk.p,mk,src:'kalshi'};
+  const cdf=(B.players[o.pkey]?.cdf||{})[o.stat]||[], pm=k=>k<cdf.length?cdf[k]:0.0005;
+  const lg=p=>Math.log(Math.min(.999,Math.max(.001,p))/(1-Math.min(.999,Math.max(.001,p))));
+  if(!lad.length) return {p:pm(L),mk:null,src:'model'};
+  // shift the model's curve (in log-odds) by the average gap to Kalshi on this player's ladder, nearest lines weighted most
+  let w=0,sh=0; for(const m of lad){const ww=1/(1+Math.abs(m.line-L));w+=ww;sh+=ww*(lg(m.p)-lg(pm(m.line)))}
+  const z=lg(pm(L))+sh/w; return {p:1/(1+Math.exp(-z)),mk:null,src:'anchored'}}
+const wrapCard=h=>`<div class="card">${h}</div>`;
+const hits=o=>`<div class="hr">${['L5','L10','L15','SZN','H2H'].map(k=>{const[h,n]=o.hit[k];return `<div><div class="lab">${k}</div><div class="v" style="color:${hrc(h,n)}">${n?Math.round(100*h/n)+'%':'–'}</div><div class="f">${n?h+' of '+n:'no games'}</div></div>`}).join('')}</div>`;
+function chart(o,P){
+  const gs=P.games.slice(-10),keys={PTS:['pts'],REB:['reb'],AST:['ast'],'3PM':['fg3m'],PRA:['pts','reb','ast'],DD:['pts','reb','ast']}[o.stat];
+  if(!gs.length) return '';
+  const val=x=>o.stat==='DD'?+((x.pts>=10)+(x.reb>=10)+(x.ast>=10)>=2):keys.reduce((s,k)=>s+x[k],0);
+  const max=Math.max(o.line*1.35,...gs.map(val),1),Hh=110,G=['#16a34a','#22c55e','#86efac'],R=['#be123c','#f43f5e','#fda4af'];
+  const bars=gs.map(x=>{const v=val(x),hit=v>=o.line,c=hit?G:R;
+    const segs=o.stat==='DD'?`<div class="seg" style="height:${v?Hh*.8:6}px;background:${c[1]}"></div>`:keys.map((k,i)=>`<div class="seg" title="${k} ${x[k]}" style="height:${x[k]/max*Hh}px;background:${c[i]}"></div>`).reverse().join('');
+    return `<div class="bar" title="${esc(x.d)} vs ${esc(x.opp)}: ${v}"><div class="val" style="color:${hit?'var(--green2)':'#fb7185'}">${o.stat==='DD'?(v?'DD':'–'):v}</div>${segs}</div>`}).join('');
+  return `<div class="chart">${bars}<div class="dash" style="bottom:${o.stat==='DD'?Hh*.8:o.line/max*Hh}px"><span>${o.line}+</span></div></div><div class="xl">${gs.map(x=>`<div>${esc(x.d)}<br>${x.ha==='away'?'@':''}${esc(x.opp)}</div>`).join('')}</div>`;
+}
+function dvp(o){const r=o.dvp.rank;if(!r||o.stat==='DD')return '';
+  const [l,c]=r>=21?['Weak defense','var(--green2)']:r>=11?['Average defense','var(--amber)']:['Tough defense','#fb7185'];
+  return `<div class="dvp"><div><div class="meta">${esc(o.opp)} vs ${esc(o.pos)}s</div><div class="rk" style="color:${c}">${r}<span style="font-size:12px">th</span></div></div>
+    <div style="flex:1"><div class="slider"><i style="left:calc(${(r-1)/29*100}% - 8px)"></i></div><div class="meta" style="display:flex;justify-content:space-between;margin-top:7px"><span>Tough</span><b style="color:${c}">${l}</b><span>Weak</span></div></div>
+    <div class="meta" style="text-align:center">Last 10<br><b style="color:#fff">${o.dvp.rank_l10??'–'}th</b></div></div>`}
+const why=o=>(o.why||[]).length?`<ul class="why">${o.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'';
+
+function props(v){
+  const all=B.markets.filter(o=>o.cat==='prop');
+  let rows=all.filter(o=>(F.lines==='all'||o.challenge)&&(!F.stat||o.stat===F.stat)&&(!F.game||o.game===F.game)&&(!F.q||o.player.toLowerCase().includes(F.q))&&o.edge>=F.minEdge);
+  rows.sort((a,b)=>F.dir*((a[F.sort]??0)-(b[F.sort]??0))); const shown=rows.slice(0,250);
+  const col=(k,l)=>`<th class="${F.sort===k?'on':''}" data-s="${k}">${l}${F.sort===k?(F.dir<0?' ↓':' ↑'):''}</th>`;
+  v.innerHTML=`<div class="toolbar"><input class="search" id="q" placeholder="🔎 Search a player…" value="${esc(F.q)}">
+    <select class="select" id="g"><option value="">All games</option>${B.games.map(g=>`<option value="${g.code}" ${F.game===g.code?'selected':''}>${g.away} @ ${g.home}</option>`).join('')}</select>
+    <select class="select" id="ln" title="Challenge = line at or above the player's own average, starters, main stats only"><option value="challenge" ${F.lines==='challenge'?'selected':''}>🔥 Challenge lines only</option><option value="all" ${F.lines==='all'?'selected':''}>All lines (incl. easy ones)</option></select>
+    <select class="select" id="me">${[[-1,'Any edge'],[0,'Positive edge'],[.03,'Edge 3¢+']].map(([x,l])=>`<option value="${x}" ${F.minEdge==x?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="chips" style="margin-bottom:12px">${[['','All stats'],...Object.entries(STAT)].map(([k,l])=>`<button class="chipbtn ${F.stat===k?'on':''}" data-stat="${k}">${l}</button>`).join('')}</div>
+    <p class="lead">${rows.length.toLocaleString()} ${F.lines==='challenge'?'challenge props: every line is at or above that player’s own average, so no gimmes':'props, including easy lines'}${rows.length>250?' (showing top 250)':''}. Click a column header to sort, or a row for the full card.</p>
+    <div class="tbl"><table><thead><tr><th>Player</th><th>Prop</th><th>His avg</th>${col('p','Chance')}${col('ask','YES price')}${col('edge','Edge')}<th>Last 10</th><th>Defense</th></tr></thead><tbody>
+    ${shown.map(o=>{const[h,n]=o.hit.L10;return `<tr data-tk="${o.ticker}"><td><div class="row">${logo(o.team,1)}<div><b>${esc(o.player)}</b><div class="meta">${o.team} vs ${o.opp}</div></div></div></td><td>${o.line}+ ${STAT[o.stat]}</td><td class="meta">${o.avg_floor??'–'}</td>
+      <td><b style="color:${color(o.p)}">${pct(o.p)}</b></td><td>${cents(o.ask)}</td><td class="${o.edge>0?'g':'r'}">${edgeTxt(o.edge)}</td>
+      <td>${n?`${h}/${n}<span class="mini"><i style="width:${h/n*100}%;background:${hrc(h,n)}"></i></span>`:'–'}</td><td>${o.dvp.rank?o.dvp.rank+'th':'–'}</td></tr>`}).join('')}</tbody></table>${shown.length?'':'<div class="empty" style="border:0">Nothing matches those filters.</div>'}</div>`;
+  $('#q').oninput=e=>{F.q=e.target.value.toLowerCase();clearTimeout(window._t);window._t=setTimeout(()=>{props(v);const q=$('#q');q.focus();q.setSelectionRange(99,99)},250)};
+  $('#g').onchange=e=>{F.game=e.target.value;props(v)};$('#ln').onchange=e=>{F.lines=e.target.value;props(v)};$('#me').onchange=e=>{F.minEdge=+e.target.value;props(v)};
+  v.querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>{F.stat=b.dataset.stat;props(v)});
+  v.querySelectorAll('th[data-s]').forEach(t=>t.onclick=()=>{F.dir=F.sort===t.dataset.s?-F.dir:-1;F.sort=t.dataset.s;props(v)});
+  bindOpen();
+}
+
+function lines(v){
+  const gm=B.markets.filter(o=>o.cat==='game');
+  v.innerHTML=`<p class="lead">📈 Every Kalshi game market: moneylines, spreads, totals and team totals for the full game and each half. Tap a game to expand, a line for details.</p>`+B.games.map((G,i)=>{
+    const rows=gm.filter(o=>o.game===G.code).sort((a,b)=>b.p-a.p);
+    const groups=['ML','SPREAD','TOTAL','TEAMTOTAL'].map(k=>[k,rows.filter(o=>o.kind===k&&o.p>=.15&&o.p<=.92)]).filter(([,r])=>r.length);
+    return `<details class="card gameblock" ${i===0?'open':''}><summary class="gamehead">${logo(G.away,1)}<span>${G.away} @ ${G.home}</span>${logo(G.home,1)}<span class="meta">${tm(G.start)} · proj ${Math.round(G.proj.away)}–${Math.round(G.proj.home)}</span></summary>
+      ${groups.map(([k,r])=>`<div class="sub">${KIND[k]}</div><div class="tbl" style="max-height:none;margin-bottom:8px"><table><tbody>${r.slice(0,8).map(o=>`<tr data-tk="${o.ticker}"><td>${esc(o.desc)}</td><td><b style="color:${color(o.p)}">${pct(o.p)}</b></td><td>YES ${cents(o.ask)}</td><td class="${o.edge>0?'g':'r'}">${edgeTxt(o.edge)}</td></tr>`).join('')}</tbody></table></div>`).join('')||'<div class="meta" style="padding-bottom:10px">No lines listed.</div>'}</details>`}).join('');
+  bindOpen();
+}
+
+async function record(v){
+  v.innerHTML='<div class="skel"></div>'; H=await api('/api/history'); T10=await api('/api/top10'+(B?'?date='+B.date:'')).catch(()=>T10); statsRow(); const m=H.model||{},OF=T10?.summary?.official;
+  const res=H.results.slice().reverse(),g=res.filter(r=>r.result==='HIT'||r.result==='MISS'),hit=g.filter(r=>r.result==='HIT').length;
+  const rec=t=>{const x=g.filter(r=>t==='slate'?r.tier==='slate':r.tier!=='slate'),h=x.filter(r=>r.result==='HIT').length;return [x.length?`${h}-${x.length-h}`:'–',x.length?pct(h/x.length)+' hit rate':'none graded yet']};
+  const sr=rec('slate'),vr=rec('value');
+  const b=c=>m['brier_'+c];
+  v.innerHTML=`<div class="speech" style="margin:0 0 14px">📒 <b>Official record: ${wl(OF)}</b>${OF?.win_pct!=null?' ('+pct(OF.win_pct)+')':''}. Only <b>🏆 Top 10 Challenge</b> picks count, starting ${esc(T10?.summary?.official_start||'2026-11-10')}. The Slate and Value records below are the archived legacy record: kept for history, never mixed into the official one.</div>
+    <div class="stats" style="margin-top:0">${kpi('Slate calls (legacy)',sr[0],sr[1]+' · winners + likeliest props')}${kpi('Value picks (legacy)',vr[0],vr[1])}
+    ${kpi('Markets graded',((b('prop')?.n||0)+(b('game')?.n||0)).toLocaleString(),'this season')}
+    ${kpi('Props: me / Kalshi',b('prop')?`${b('prop').model} / ${b('prop').kalshi}`:'–','accuracy (Brier, lower wins)')}
+    ${kpi('Lines: me / Kalshi',b('game')?`${b('game').model} / ${b('game').kalshi}`:'–','accuracy (Brier, lower wins)')}</div>
+    <p class="lead" style="margin-top:14px">🏆 Every night I grade every market I priced against Kalshi's final result, then decide how much to trust myself. Right now my model gets ${Math.round((m.w_prop??.25)*100)}% weight on props and ${Math.round((m.w_game??.25)*100)}% on game lines; Kalshi's price gets the rest.</p>
+    <div class="sub">Graded picks</div><div class="tbl"><table><thead><tr><th>Date</th><th>Type</th><th>Pick</th><th>Line</th><th>My chance</th><th>Paid</th><th>Result</th></tr></thead><tbody>${res.map(r=>`<tr><td>${r.date}</td><td><span class="pill ${r.tier==='slate'?'b':''}">${r.tier==='slate'?'Slate':'Value'}</span></td><td>${esc(r.pick)}</td><td>${esc(r.line)}</td><td>${r.my_prob}</td><td>${r.kalshi_ask}</td><td><span class="pill ${r.result==='HIT'?'g':'r'}">${r.result}</span></td></tr>`).join('')}</tbody></table>${res.length?'':'<div class="empty" style="border:0">No graded picks yet.</div>'}</div>`;
+}
+
+function bindOpen(){document.querySelectorAll('[data-tk]').forEach(el=>el.onclick=()=>{const o=B.markets.find(m=>m.ticker===el.dataset.tk);if(o)show(card(o))})}
+function show(html){$('#mcard').innerHTML=`<button class="close" onclick="hide()" aria-label="Close">✕</button>`+html;$('#modal').classList.add('on');
+  const sb=$('#simbox');if(!sb)return;if(!sb.dataset.lva)return sb.textContent='Needs his season average to compare.';
+  api(`/api/similar?stat=${encodeURIComponent(sb.dataset.stat)}&lva=${sb.dataset.lva}&p=${sb.dataset.p}`).then(r=>{if(!sb.isConnected)return;
+    sb.innerHTML=r.n?`<b style="color:#fff">${r.hits} of ${r.n}</b> similar past challenge props hit (${pct(r.hit)}), when Kalshi priced them at ${pct(r.expected)} on average, over ${r.nights} nights.
+      <div class="cmp" style="margin-top:8px">${cmpRow('Similar picks',r.hit,r.expected,r.n)}</div>
+      <div style="margin-top:6px">Similar = same stat, line within 5% of the same share of his average, chance within 8 points. ${Math.abs(r.hit-r.expected)<.05?'They did about as well as priced, so this adds no extra edge.':r.hit>r.expected?'They did a bit better than priced.':'They did a bit worse than priced.'}${r.n<50?' Small sample.':''} Supporting evidence only: it never overrides the price.</div>`:'No similar past challenge picks yet.'}).catch(()=>{sb.textContent='Could not load similar picks.'})}
+function hide(){$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')hide()};document.onkeydown=e=>{if(e.key==='Escape')hide()};
+$('#help').onclick=()=>show(`<div class="name" style="margin-bottom:6px">How to read my board</div><dl class="gloss">
+  <dt>🔮 Slate</dt><dd>My prediction for the night: who wins, the projected score and the props most likely to hit. Best guesses, not bets.</dd>
+  <dt>💰 Value Picks</dt><dd>The rare bets where my chance beats Kalshi's price after the fee. Often empty, and that's on purpose.</dd>
+  <dt>Chance</dt><dd>My probability that the YES side wins. It's mostly Kalshi's own price, nudged by my model where it has earned trust.</dd>
+  <dt>YES price</dt><dd>What one contract costs on Kalshi. It pays $1 if it hits.</dd>
+  <dt>Edge</dt><dd>My chance minus the price minus Kalshi's fee, in cents per contract. Positive means good value.</dd>
+  <dt>L5 / L10 / L15 / SZN / H2H</dt><dd>How often he cleared this line in his last 5, 10 or 15 games, this season, and against tonight's opponent.</dd>
+  <dt>Defense rank</dt><dd>How much tonight's opponent allows to his position in this stat, per minute. 30th = weakest defense = good matchup.</dd>
+  <dt>Brier</dt><dd>Prediction accuracy score. Lower is better. I compare mine to Kalshi's every night.</dd>
+  <dt>PRA / B2B</dt><dd>Points + rebounds + assists. B2B = playing the second night of a back-to-back.</dd></dl>`);
+let poll=null;
+async function tick(){const s=await api('/api/status');
+  if(s.state==='running'){$('#prog').hidden=false;$('#progi').style.width=(s.pct||2)+'%';$('#msg').innerHTML=`<b>${esc(s.step)}…</b> Hang tight.`;$('#run').disabled=true;$('#run').textContent='⏳ Running';return}
+  clearInterval(poll);poll=null;$('#prog').hidden=true;$('#run').disabled=false;$('#run').textContent='⚡ Run today';
+  if(s.state==='error')$('#msg').innerHTML=`<b class="r">That run failed:</b> ${esc(s.step)}`;else{H=await api('/api/history');load()}}
+$('#run').onclick=async()=>{await api('/api/run',{method:'POST'});poll=poll||setInterval(tick,1500);tick()};
+$('#date').onchange=e=>load(e.target.value);
+// pick up the 15-minute refreshes without a reload (only when viewing today's board and no popup is open)
+setInterval(async()=>{if(!B||$('#modal').classList.contains('on'))return;const nb=await api('/api/board?date='+B.date).catch(()=>null);
+  if(nb&&!nb.error&&nb.markets&&nb.generated_at!==B.generated_at){const y=scrollY;B=nb;render();scrollTo(0,y)}},60000);
+(async()=>{greet();H=await api('/api/history').catch(()=>null);T10=await api('/api/top10').catch(()=>null);const s=await api('/api/status');await load();if(s.state==='running'){poll=setInterval(tick,1500);tick()}})();
+</script>
+</body>
+</html>
